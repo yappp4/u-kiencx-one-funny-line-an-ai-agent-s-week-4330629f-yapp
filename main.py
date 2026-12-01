@@ -21,9 +21,8 @@ LINE = (
 
 def main() -> None:
     os.umask(0o022)
-    out_dir = Path("/output")
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
-    os.chmod(out_dir, 0o755)
     target = out_dir / "entry.txt"
     text = LINE.strip()
     if not 1 <= len(text) <= 159:
